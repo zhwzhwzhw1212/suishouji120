@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随手记 - 后台登录</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="../css/zhanghanwen.css">
+</head>
+<body class="zhw_admin_body">
+<div class="zhw_admin_login">
+  <div class="zhw_admin_login_box">
+    <h1>随手记 · 后台管理</h1>
+    <p>仅限管理员账号登录（admin / admin123）</p>
+    <form class="zhw_form" id="zhwAdminLoginForm" novalidate>
+      <div class="zhw_field">
+        <label class="zhw_label" for="zhwAdminUsername">管理员账号</label>
+        <input class="zhw_input" id="zhwAdminUsername" placeholder="请输入管理员账号" autocomplete="username">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label" for="zhwAdminPassword">密码</label>
+        <input class="zhw_input" id="zhwAdminPassword" type="password" placeholder="请输入密码" autocomplete="current-password">
+      </div>
+      <div class="zhw_error" id="zhwAdminLoginError"></div>
+      <button class="zhw_btn zhw_btn_primary zhw_btn_block" type="submit" id="zhwAdminLoginBtn">登录后台</button>
+      <div class="zhw_link_row" style="justify-content: center;">
+        <a href="../index.html">返回前台首页</a>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="../js/admin-login.js"></script>
+</body>
+</html>

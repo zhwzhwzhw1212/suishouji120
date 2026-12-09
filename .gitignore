@@ -1,0 +1,15 @@
+node_modules/
+backend/node_modules/
+.env
+backend/.env
+*.log
+.DS_Store
+.vscode/
+.screenshots/
+
+# Word / Office 临时锁文件
+~$*
+
+# 工具产物目录
+.trae-html-share-packages/
+.zhw_*

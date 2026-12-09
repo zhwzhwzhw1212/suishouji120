@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 消费统计</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app">
+  <!-- 页头 -->
+  <header class="zhw_header">
+    <div class="zhw_header_bar">
+      <a href="index.html" style="display:flex;align-items:center;gap:4px;">
+        <i class="zhw_icon zhw_icon_back"></i><span>首页</span>
+      </a>
+      <div class="zhw_header_title">消费统计</div>
+      <div class="zhw_header_actions">
+        <a href="list.html" title="账单"><i class="zhw_icon zhw_icon_bill"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhw_main">
+    <!-- 月份与汇总 -->
+    <section class="zhw_card">
+      <div class="zhw_toolbar" style="justify-content: space-between; margin-bottom: 12px;">
+        <span class="zhw_section_title">月度汇总</span>
+        <input type="month" class="zhw_month_input" id="zhwStatMonth">
+      </div>
+      <div class="zhw_profile_stat">
+        <div class="zhw_profile_stat_item"><b id="zhwStatExpense">¥0.00</b><span>本月支出</span></div>
+        <div class="zhw_profile_stat_item"><b id="zhwStatIncome">¥0.00</b><span>本月收入</span></div>
+        <div class="zhw_profile_stat_item"><b id="zhwStatBalance">¥0.00</b><span>本月结余</span></div>
+      </div>
+    </section>
+
+    <!-- 近 7 天趋势（canvas 柱状图） -->
+    <section class="zhw_card">
+      <div class="zhw_section_head">
+        <span class="zhw_section_title">近 7 天支出趋势</span>
+        <span class="zhw_section_more">单位：元</span>
+      </div>
+      <canvas id="zhwTrendCanvas" width="700" height="360" style="width:100%;height:180px;"></canvas>
+    </section>
+
+    <!-- 支出分类排行 -->
+    <section class="zhw_card">
+      <div class="zhw_section_head">
+        <span class="zhw_section_title">支出分类排行</span>
+        <span class="zhw_section_more" id="zhwCatTotal">合计 ¥0.00</span>
+      </div>
+      <div id="zhwCatRank">
+        <div class="zhw_empty">加载中…</div>
+      </div>
+    </section>
+
+    <!-- 收入构成 -->
+    <section class="zhw_card">
+      <div class="zhw_section_head">
+        <span class="zhw_section_title">收入构成</span>
+        <span class="zhw_section_more" id="zhwIncomeTotal">合计 ¥0.00</span>
+      </div>
+      <div id="zhwIncomeRank">
+        <div class="zhw_empty">加载中…</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhw_footer">
+    <div>图表数据全部来自 /api/stat 统计接口，非写死数据</div>
+    <div><a href="index.html">首页</a><a href="list.html">账单</a><a href="ai.html">小随助手</a></div>
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+  </footer>
+
+  <!-- 底部导航 -->
+  <nav class="zhw_tabbar">
+    <a class="zhw_tabbar_item" href="index.html">
+      <i class="zhw_icon zhw_icon_home"></i><span>首页</span>
+    </a>
+    <a class="zhw_tabbar_item zhw_active" href="list.html">
+      <i class="zhw_icon zhw_icon_bill"></i><span>账单</span>
+    </a>
+    <a class="zhw_tabbar_center" href="add.html">
+      <span class="zhw_tabbar_add"><i class="zhw_icon zhw_icon_add"></i></span><span>记一笔</span>
+    </a>
+    <a class="zhw_tabbar_item zhw_active" href="stat.html">
+      <i class="zhw_icon zhw_icon_chart"></i><span>统计</span>
+    </a>
+    <a class="zhw_tabbar_item" href="profile.html">
+      <i class="zhw_icon zhw_icon_user"></i><span>我的</span>
+    </a>
+  </nav>
+</div>
+<script src="js/common.js"></script>
+<script src="js/stat.js"></script>
+</body>
+</html>

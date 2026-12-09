@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 小随助手</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app" style="padding-bottom: 96px;">
+  <!-- 页头 -->
+  <header class="zhw_header">
+    <div class="zhw_header_bar">
+      <a href="javascript:history.back();" style="display:flex;align-items:center;gap:4px;">
+        <i class="zhw_icon zhw_icon_back"></i><span>返回</span>
+      </a>
+      <div class="zhw_header_title">小随助手</div>
+      <div class="zhw_header_actions">
+        <a href="stat.html" title="消费统计"><i class="zhw_icon zhw_icon_chart"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhw_main">
+    <section class="zhw_card" style="padding: 10px 12px;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#8a9099;">
+        <i class="zhw_icon zhw_icon_ai" style="color:#ff7a2f;"></i>
+        由大模型驱动的智能记账助手，可分析消费结构并给出省钱建议
+      </div>
+    </section>
+
+    <!-- 对话区 -->
+    <section class="zhw_chat" id="zhwChat">
+      <div class="zhw_msg zhw_msg_ai">
+        <span class="zhw_msg_avatar">随</span>
+        <div class="zhw_msg_bubble">你好，我是小随 👋
+我可以帮你分析本月消费结构、给出省钱建议，也能解答记账相关的问题。
+你可以问我：这个月钱花在哪了？餐饮怎么省？</div>
+      </div>
+    </section>
+
+    <!-- 快捷问题 -->
+    <div class="zhw_chips" id="zhwSuggestChips">
+      <span class="zhw_chip">这个月钱花在哪了？</span>
+      <span class="zhw_chip">餐饮怎么省钱？</span>
+      <span class="zhw_chip">如何设置月度预算？</span>
+      <span class="zhw_chip">记账总忘记怎么办？</span>
+    </div>
+
+    <!-- 本月提示 -->
+    <section class="zhw_card" style="margin-top: 12px;">
+      <div class="zhw_section_head">
+        <span class="zhw_section_title">本月消费提示</span>
+        <span class="zhw_section_more" id="zhwAiMonth">--</span>
+      </div>
+      <div id="zhwAiSuggest" style="font-size: 12.5px; line-height: 1.9; color: #5c636c;">加载中…</div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhw_footer">
+    <div>接口：POST /api/ai/chat（密钥保存在后端 .env，前端不可见）</div>
+    <div><a href="index.html">首页</a><a href="about.html">关于</a></div>
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+  </footer>
+
+  <!-- 输入栏 -->
+  <div class="zhw_chat_bar">
+    <input class="zhw_input" id="zhwChatInput" placeholder="问问小随，例如：餐饮怎么省钱？">
+    <span class="zhw_chat_send" id="zhwChatSend"><i class="zhw_icon zhw_icon_arrow"></i></span>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/ai.js"></script>
+</body>
+</html>

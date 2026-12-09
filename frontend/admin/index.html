@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随手记 - 后台仪表盘</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="../css/zhanghanwen.css">
+</head>
+<body class="zhw_admin_body">
+<div class="zhw_admin">
+  <!-- 侧边导航 -->
+  <aside class="zhw_admin_side">
+    <div class="zhw_admin_logo"><i>记</i><div><b>随手记后台</b><small>ADMIN CONSOLE</small></div></div>
+    <nav class="zhw_admin_nav">
+      <a class="zhw_admin_nav_item zhw_nav_active" href="index.html"><i class="zhw_icon zhw_icon_chart"></i>数据仪表盘</a>
+      <a class="zhw_admin_nav_item" href="records.html"><i class="zhw_icon zhw_icon_bill"></i>账目管理</a>
+      <a class="zhw_admin_nav_item" href="categories.html"><i class="zhw_icon zhw_icon_more"></i>分类管理</a>
+      <a class="zhw_admin_nav_item" href="users.html"><i class="zhw_icon zhw_icon_user"></i>用户管理</a>
+      <a class="zhw_admin_nav_item" href="../index.html"><i class="zhw_icon zhw_icon_home"></i>返回前台</a>
+    </nav>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="zhw_admin_body_main">
+    <header class="zhw_admin_top">
+      <div>
+        <h1>数据仪表盘</h1>
+        <p>图表数据来自真实接口 /api/admin/stat，非静态写死</p>
+      </div>
+      <div class="zhw_admin_user">
+        <i id="zhwAdminAvatar">管</i>
+        <span id="zhwAdminName">管理员</span>
+        <button class="zhw_btn zhw_btn_ghost" id="zhwAdminLogout" style="padding: 6px 14px;font-size: 12px;">退出</button>
+      </div>
+    </header>
+
+    <!-- 统计卡 -->
+    <section class="zhw_admin_cards">
+      <div class="zhw_admin_card"><span>账目总数</span><b id="zhwCardRecord">0</b><small>全站记录</small></div>
+      <div class="zhw_admin_card"><span>累计收入</span><b id="zhwCardIncome">¥0.00</b><small>所有收入账目</small></div>
+      <div class="zhw_admin_card"><span>累计支出</span><b id="zhwCardExpense">¥0.00</b><small>所有支出账目</small></div>
+      <div class="zhw_admin_card"><span>用户 / 分类</span><b id="zhwCardUser">0 / 0</b><small>今日新增账目 <em id="zhwCardToday" style="font-style:normal;">0</em> 笔</small></div>
+    </section>
+
+    <!-- 图表 -->
+    <section class="zhw_panel">
+      <div class="zhw_panel_head">
+        <h2>各分类账目数量</h2>
+        <span style="font-size:12px;color:#8a9099;">接口：/api/admin/stat/category</span>
+      </div>
+      <canvas id="zhwChartCategory" class="zhw_admin_canvas" width="900" height="300"></canvas>
+    </section>
+
+    <section class="zhw_panel">
+      <div class="zhw_panel_head">
+        <h2>近 7 天账目金额趋势</h2>
+        <span style="font-size:12px;color:#8a9099;">接口：/api/admin/stat/trend</span>
+      </div>
+      <canvas id="zhwChartTrend" class="zhw_admin_canvas" width="900" height="300"></canvas>
+    </section>
+  </div>
+</div>
+<div class="zhw_modal" id="zhwModal"></div>
+<script src="../js/common.js"></script>
+<script src="../js/admin-login.js"></script>
+<script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

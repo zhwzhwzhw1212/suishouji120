@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 关于与帮助</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app">
+  <!-- 页头 -->
+  <header class="zhw_header zhw_header_plain">
+    <div class="zhw_header_bar">
+      <a href="profile.html" style="display:flex;align-items:center;gap:4px;font-size:14px;">
+        <i class="zhw_icon zhw_icon_back"></i><span>我的</span>
+      </a>
+      <div class="zhw_header_title">关于与帮助</div>
+      <div class="zhw_header_actions">
+        <a href="index.html" title="首页"><i class="zhw_icon zhw_icon_home"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhw_main">
+    <section class="zhw_about_head">
+      <div class="zhw_about_logo">记</div>
+      <div class="zhw_section_title">随手记</div>
+      <div class="zhw_about_version">版本 v1.0.0 · 课程作业版</div>
+    </section>
+
+    <section class="zhw_card">
+      <p style="font-size: 13px; line-height: 1.9; color: #5c636c;">
+        随手记是一款面向校园生活的记账应用：随手记录每一笔支出与收入，
+        自动汇总本月消费结构，帮助你看清钱花在了哪里。
+        本项目为《高级网页设计I》三级项目作品，前端使用原生 HTML、CSS、JavaScript 实现，
+        后端使用 Node.js + Express + MySQL 提供 JSON 接口。
+      </p>
+    </section>
+
+    <section class="zhw_card">
+      <div class="zhw_section_head">
+        <span class="zhw_section_title">常见问题</span>
+      </div>
+      <div class="zhw_accordion" id="zhwAccordion">
+        <div class="zhw_acc_item zhw_acc_open">
+          <div class="zhw_acc_head"><span>如何记一笔账？</span><i class="zhw_icon zhw_icon_arrow"></i></div>
+          <div class="zhw_acc_body">点击底部中间的橙色「+」按钮进入记一笔页面，先选择支出或收入，再填写金额与分类，保存后会自动跳转到该笔账目的详情页。</div>
+        </div>
+        <div class="zhw_acc_item">
+          <div class="zhw_acc_head"><span>为什么收藏和记账需要登录？</span><i class="zhw_icon zhw_icon_arrow"></i></div>
+          <div class="zhw_acc_body">账目、收藏与预算都属于个人数据，后端通过 token 鉴权区分用户。未登录时只能浏览演示账号的公开账目，登录后写入的数据才会归属到你自己。</div>
+        </div>
+        <div class="zhw_acc_item">
+          <div class="zhw_acc_head"><span>预算超支会提醒吗？</span><i class="zhw_icon zhw_icon_arrow"></i></div>
+          <div class="zhw_acc_body">首页资产卡与「我的」页面都会显示本月预算使用百分比，当支出接近预算时会以进度条形式提示，建议结合消费统计页一起复盘。</div>
+        </div>
+        <div class="zhw_acc_item">
+          <div class="zhw_acc_head"><span>小随助手是怎么实现的？</span><i class="zhw_icon zhw_icon_arrow"></i></div>
+          <div class="zhw_acc_body">前端通过 /api/ai/chat 把问题发给后端，后端携带密钥调用大模型接口并返回回答；若未配置密钥，会自动降级为本地规则回复，保证功能可用。</div>
+        </div>
+        <div class="zhw_acc_item">
+          <div class="zhw_acc_head"><span>数据存在哪里？</span><i class="zhw_icon zhw_icon_arrow"></i></div>
+          <div class="zhw_acc_body">账目、分类、用户、预算与收藏均保存在 MySQL 数据库中，登录 token 保存在浏览器 localStorage，刷新页面仍保持登录状态。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zhw_card">
+      <div class="zhw_section_head">
+        <span class="zhw_section_title">技术说明</span>
+      </div>
+      <div class="zhw_detail_list" style="box-shadow: none; padding: 0;">
+        <div class="zhw_detail_row"><span>前端技术</span><b>原生 HTML5 / CSS3 / ES6+</b></div>
+        <div class="zhw_detail_row"><span>后端技术</span><b>Node.js + Express + MySQL</b></div>
+        <div class="zhw_detail_row"><span>接口风格</span><b>RESTful，统一 /api 前缀</b></div>
+        <div class="zhw_detail_row"><span>静态资源</span><b>全部本地，无 CDN</b></div>
+        <div class="zhw_detail_row"><span>作者</span><b>张瀚文 / 24002120120</b></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhw_footer">
+    <div>随手记 · 课程作业版 · 仅供学习交流</div>
+    <div><a href="index.html">首页</a><a href="list.html">账单</a><a href="profile.html">我的</a></div>
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+  </footer>
+
+  <!-- 底部导航 -->
+  <nav class="zhw_tabbar">
+    <a class="zhw_tabbar_item" href="index.html">
+      <i class="zhw_icon zhw_icon_home"></i><span>首页</span>
+    </a>
+    <a class="zhw_tabbar_item" href="list.html">
+      <i class="zhw_icon zhw_icon_bill"></i><span>账单</span>
+    </a>
+    <a class="zhw_tabbar_center" href="add.html">
+      <span class="zhw_tabbar_add"><i class="zhw_icon zhw_icon_add"></i></span><span>记一笔</span>
+    </a>
+    <a class="zhw_tabbar_item" href="stat.html">
+      <i class="zhw_icon zhw_icon_chart"></i><span>统计</span>
+    </a>
+    <a class="zhw_tabbar_item zhw_active" href="profile.html">
+      <i class="zhw_icon zhw_icon_user"></i><span>我的</span>
+    </a>
+  </nav>
+</div>
+<script src="js/common.js"></script>
+<script src="js/about.js"></script>
+</body>
+</html>

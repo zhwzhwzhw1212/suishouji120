@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 我的</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app zhw_ssj_app">
+
+  <!-- 顶部右上角：扫一扫 + 通知 -->
+  <header class="zhw_ssj_me_head">
+    <a href="search.html" title="搜索账目">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path>
+        <path d="M7.5 12h9"></path>
+      </svg>
+    </a>
+    <a href="about.html" title="消息">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8.5a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16s-2-1.5-2-6.5z"></path>
+        <path d="M13.7 19a2 2 0 0 1-3.4 0"></path>
+      </svg>
+    </a>
+  </header>
+
+  <main class="zhw_ssj_body">
+    <!-- 用户信息 + 会员横幅 -->
+    <section class="zhw_ssj_user_card">
+      <div class="zhw_ssj_user_top">
+        <span class="zhw_ssj_user_avatar"><span class="zhw_ssj_face"></span></span>
+        <div>
+          <div class="zhw_ssj_user_name">
+            <span id="zhwUserName">随手记用户</span>
+            <i class="zhw_icon zhw_icon_arrow"></i>
+          </div>
+          <div class="zhw_ssj_user_phone" id="zhwUserPhone">未绑定手机号</div>
+        </div>
+      </div>
+      <div class="zhw_ssj_member">
+        <div class="zhw_ssj_member_info">
+          <b>随手记会员</b>
+          <span>30+权益，畅享随手记付费功能</span>
+        </div>
+        <a class="zhw_ssj_member_btn" href="about.html">马上开通<span class="zhw_ssj_member_badge">限时特惠</span></a>
+      </div>
+    </section>
+
+    <!-- 我的香蕉贝 -->
+    <section class="zhw_ssj_block">
+      <div class="zhw_ssj_block_head">
+        <b>我的香蕉贝</b>
+        <span class="zhw_ssj_block_more">
+          <span class="zhw_ssj_coin">贝</span>
+          <span id="zhwCoinCount">0</span>
+          <i class="zhw_icon zhw_icon_arrow"></i>
+        </span>
+      </div>
+      <div class="zhw_ssj_banana">
+        <a class="zhw_ssj_banana_item" href="about.html">
+          <span class="zhw_ssj_banana_text"><b>香蕉贝月卡</b><span>最高可领1200贝</span></span>
+          <span class="zhw_ssj_banana_icon zhw_ssj_banana_yellow">贝</span>
+        </a>
+        <a class="zhw_ssj_banana_item" href="about.html">
+          <span class="zhw_ssj_banana_text"><b>香蕉贝充值</b><span>限时特惠</span></span>
+          <span class="zhw_ssj_banana_icon zhw_ssj_banana_pink">券</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 活动中心 / 积分中心 -->
+    <div class="zhw_ssj_duo">
+      <a class="zhw_ssj_duo_item" href="stat.html">
+        <span class="zhw_ssj_duo_top">活动中心<i class="zhw_icon zhw_icon_arrow"></i></span>
+        <span class="zhw_ssj_duo_sub">精选活动进行中</span>
+      </a>
+      <a class="zhw_ssj_duo_item" href="stat.html">
+        <span class="zhw_ssj_duo_top">积分中心<em>0</em></span>
+        <span class="zhw_ssj_duo_sub">今日签到可领1积分</span>
+      </a>
+    </div>
+
+    <!-- 功能列表 -->
+    <section class="zhw_ssj_list">
+      <a class="zhw_ssj_list_row" href="stat.html">
+        <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="15" rx="3"></rect>
+          <circle cx="8.5" cy="11" r="2.2"></circle>
+          <path d="M5 16c.7-1.7 2-2.5 3.5-2.5S11.3 14.3 12 16"></path>
+          <path d="M14.5 10h4M14.5 13.5h4"></path>
+        </svg>
+        <span class="zhw_ssj_list_name">用户高级功能</span>
+        <span class="zhw_ssj_list_hint">可使用跨账本功能</span>
+        <i class="zhw_icon zhw_icon_arrow zhw_ssj_list_arrow"></i>
+      </a>
+      <a class="zhw_ssj_list_row" href="list.html">
+        <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16"></path>
+          <path d="M9 7V4.8h6V7"></path>
+          <path d="M5.5 7l1 12.2A2 2 0 0 0 8.5 21h7a2 2 0 0 0 2-1.8L18.5 7"></path>
+          <path d="M10 11v6M14 11v6"></path>
+        </svg>
+        <span class="zhw_ssj_list_name">账本回收站</span>
+        <span class="zhw_ssj_list_hint">可恢复最近删除账本</span>
+        <i class="zhw_icon zhw_icon_arrow zhw_ssj_list_arrow"></i>
+      </a>
+      <a class="zhw_ssj_list_row" href="add.html">
+        <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 5.5l4 4"></path>
+          <path d="M4 20l1-4.5L15.8 4.7a1.8 1.8 0 0 1 2.6 0l1 1a1.8 1.8 0 0 1 0 2.6L8.5 19z"></path>
+        </svg>
+        <span class="zhw_ssj_list_name">快捷记账</span>
+        <span class="zhw_ssj_list_hint">快捷指令AI自动记账</span>
+        <i class="zhw_icon zhw_icon_arrow zhw_ssj_list_arrow"></i>
+      </a>
+      <a class="zhw_ssj_list_row" href="about.html">
+        <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="12" rx="2"></rect>
+          <path d="M8 20h8M12 16.5V20"></path>
+        </svg>
+        <span class="zhw_ssj_list_name">网页端</span>
+        <span class="zhw_ssj_list_hint">通过浏览器打开 feidee.com</span>
+        <i class="zhw_icon zhw_icon_arrow zhw_ssj_list_arrow"></i>
+      </a>
+    </section>
+
+    <!-- 设置 -->
+    <section class="zhw_ssj_list">
+      <a class="zhw_ssj_list_row" href="javascript:;" id="zhwSettingToggle">
+        <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.5a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.5a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.5a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.5a1.7 1.7 0 0 0-1.1.2z"></path>
+        </svg>
+        <span class="zhw_ssj_list_name">设置</span>
+        <i class="zhw_icon zhw_icon_arrow zhw_ssj_list_arrow"></i>
+      </a>
+    </section>
+
+    <!-- 设置展开：预算 / 收藏 / 退出 -->
+    <section class="zhw_ssj_setting_panel" id="zhwSettingPanel">
+      <div class="zhw_ssj_card_title" style="padding-left:14px;padding-right:14px;">本月预算</div>
+      <form class="zhw_ssj_budget_form" id="zhwBudgetForm">
+        <input type="number" min="0" step="0.01" placeholder="请输入本月预算金额" id="zhwBudgetInput">
+        <button type="submit">保存</button>
+      </form>
+      <div class="zhw_ssj_list" style="box-shadow:none;margin:0;border-top:1px solid #f2f2f2;">
+        <a class="zhw_ssj_list_row" href="list.html">
+          <span class="zhw_ssj_list_name">我的收藏</span>
+          <span class="zhw_ssj_list_hint" id="zhwFavoriteCount">0 条</span>
+          <i class="zhw_icon zhw_icon_arrow zhw_ssj_list_arrow"></i>
+        </a>
+        <a class="zhw_ssj_list_row" href="javascript:;" id="zhwLogoutBtn">
+          <span class="zhw_ssj_list_name" style="color:#e06a5f;">退出登录</span>
+          <i class="zhw_icon zhw_icon_arrow zhw_ssj_list_arrow"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部导航：首页 / 我的账本 / 账本模板 / 我的 -->
+  <footer class="zhw_footer">
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+    <div><a href="index.html">账本首页</a><a href="books.html">我的账本</a><a href="templates.html">账本模板</a></div>
+  </footer>
+
+  <nav class="zhw_ssj_tabbar">
+    <a class="zhw_ssj_tab" href="index.html">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"></path>
+        <path d="M9.5 20.5v-6h5v6"></path>
+      </svg>
+      <span>首页</span>
+    </a>
+    <a class="zhw_ssj_tab" href="books.html">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="3.5" width="8" height="17" rx="2"></rect>
+        <path d="M8 3.5h-1A2 2 0 0 0 5 5.5v13a2 2 0 0 0 2 2h1"></path>
+      </svg>
+      <span>我的账本</span>
+    </a>
+    <a class="zhw_ssj_tab" href="templates.html">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="4" width="17" height="16" rx="2.5"></rect>
+        <path d="M10 4v16"></path>
+      </svg>
+      <span>账本模板</span>
+    </a>
+    <a class="zhw_ssj_tab zhw_ssj_tab_active" href="profile.html">
+      <span class="zhw_ssj_tab_face">
+        <span class="zhw_ssj_face"></span>
+        <span class="zhw_ssj_tab_dot"></span>
+      </span>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+<script src="js/common.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

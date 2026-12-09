@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 登录</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app">
+  <!-- 页头 -->
+  <header class="zhw_header zhw_header_plain">
+    <div class="zhw_header_bar">
+      <a href="index.html" style="display:flex;align-items:center;gap:4px;font-size:14px;">
+        <i class="zhw_icon zhw_icon_back"></i><span>首页</span>
+      </a>
+      <div class="zhw_header_title">登录</div>
+      <div class="zhw_header_actions">
+        <a href="about.html" title="帮助"><i class="zhw_icon zhw_icon_more"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhw_auth">
+    <div class="zhw_auth_logo">记</div>
+    <div class="zhw_auth_title">欢迎回来</div>
+    <div class="zhw_auth_sub">登录后可记账、收藏、查看个人账单</div>
+
+    <section class="zhw_auth_card">
+      <form class="zhw_form" id="zhwLoginForm" novalidate>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwUsername">用户名</label>
+          <input class="zhw_input" id="zhwUsername" autocomplete="username" placeholder="请输入用户名">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwPassword">密码</label>
+          <input class="zhw_input" id="zhwPassword" type="password" autocomplete="current-password" placeholder="请输入 6-16 位密码">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwCaptcha">图形验证码</label>
+          <div class="zhw_captcha_row">
+            <input class="zhw_input" id="zhwCaptcha" placeholder="输入右侧 4 位字符" maxlength="4">
+            <div class="zhw_captcha_img" id="zhwCaptchaImg" title="点击刷新验证码"></div>
+          </div>
+        </div>
+        <div class="zhw_error" id="zhwLoginError"></div>
+        <button class="zhw_btn zhw_btn_primary zhw_btn_block" type="submit" id="zhwLoginBtn">登 录</button>
+        <div class="zhw_link_row">
+          <span>还没有账号？<a href="register.html">立即注册</a></span>
+          <a href="javascript:;" id="zhwDemoFill">填入演示账号</a>
+        </div>
+      </form>
+    </section>
+
+    <div class="zhw_tip" style="margin-top: 14px;">
+      演示账号：<b>zhw_zhanghanwen</b> / <b>123456</b>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhw_footer">
+    <div>登录成功后 token 保存在 localStorage，刷新页面仍保持登录态</div>
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+  </footer>
+</div>
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

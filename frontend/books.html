@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 我的账本</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app zhw_ssj_app">
+
+  <main class="zhw_ssj_body" style="padding-left:0;padding-right:0;">
+    <!-- 搜索 + 通知 -->
+    <header class="zhw_ssj_tools">
+      <label class="zhw_ssj_search">
+        <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="M16 16l4 4"></path>
+        </svg>
+        <input type="text" id="zhwBookSearch" placeholder="搜索我的账本" style="flex:1;background:none;font-size:14px;color:#2b2c2e;">
+      </label>
+      <a class="zhw_ssj_tools_bell" href="about.html" title="消息">
+        <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8.5a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16s-2-1.5-2-6.5z"></path>
+          <path d="M13.7 19a2 2 0 0 1-3.4 0"></path>
+        </svg>
+      </a>
+    </header>
+
+    <!-- 分类切换 -->
+    <div class="zhw_ssj_tabs">
+      <span class="zhw_ssj_tabitem zhw_ssj_tabitem_active" data-zhw-tab="all">全部</span>
+      <span class="zhw_ssj_tabitem" data-zhw-tab="create">我创建</span>
+      <span class="zhw_ssj_tabitem" data-zhw-tab="join">我参与</span>
+      <a class="zhw_ssj_tabs_link" href="stat.html">跨账本报表</a>
+    </div>
+
+    <!-- 下拉同步 -->
+    <div class="zhw_ssj_sync" id="zhwSyncRow">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12a8 8 0 1 1-2.4-5.7"></path>
+        <path d="M20 4v4h-4"></path>
+      </svg>
+      <span>下拉同步</span>
+    </div>
+
+    <!-- 账本列表 -->
+    <section class="zhw_ssj_books" id="zhwBookList">
+      <a class="zhw_ssj_book" href="index.html" data-zhw-book="日常账本" data-zhw-role="create">
+        <span class="zhw_ssj_book_cover zhw_ssj_cover_a"></span>
+        <span class="zhw_ssj_book_info">
+          <span class="zhw_ssj_book_title">日常账本<span class="zhw_ssj_book_tag">神象云账本</span></span>
+          <span class="zhw_ssj_book_meta">我创建<i>｜</i>1人</span>
+        </span>
+        <span class="zhw_ssj_book_more">···</span>
+      </a>
+      <a class="zhw_ssj_book" href="index.html" data-zhw-book="标准账本" data-zhw-role="create">
+        <span class="zhw_ssj_book_cover zhw_ssj_cover_b"></span>
+        <span class="zhw_ssj_book_info">
+          <span class="zhw_ssj_book_title">标准账本<span class="zhw_ssj_book_tag">神象云账本</span></span>
+          <span class="zhw_ssj_book_meta">我创建<i>｜</i>1人</span>
+        </span>
+        <span class="zhw_ssj_book_more">···</span>
+      </a>
+      <div class="zhw_ssj_empty_book" id="zhwBookEmpty" style="display:none;">暂无账本</div>
+    </section>
+
+    <!-- 新建账本 -->
+    <a class="zhw_ssj_newbook" href="templates.html">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 8v8M8 12h8"></path>
+      </svg>
+      新建账本
+    </a>
+  </main>
+
+  <!-- 底部导航：首页 / 我的账本 / 账本模板 / 我的 -->
+  <footer class="zhw_footer">
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+    <div><a href="index.html">账本首页</a><a href="books.html">我的账本</a><a href="templates.html">账本模板</a></div>
+  </footer>
+
+  <nav class="zhw_ssj_tabbar">
+    <a class="zhw_ssj_tab" href="index.html">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"></path>
+        <path d="M9.5 20.5v-6h5v6"></path>
+      </svg>
+      <span>首页</span>
+    </a>
+    <a class="zhw_ssj_tab zhw_ssj_tab_active" href="books.html">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="3.5" width="8" height="17" rx="2"></rect>
+        <path d="M8 3.5h-1A2 2 0 0 0 5 5.5v13a2 2 0 0 0 2 2h1"></path>
+      </svg>
+      <span>我的账本</span>
+    </a>
+    <a class="zhw_ssj_tab" href="templates.html">
+      <svg class="zhw_ssj_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="4" width="17" height="16" rx="2.5"></rect>
+        <path d="M10 4v16"></path>
+      </svg>
+      <span>账本模板</span>
+    </a>
+    <a class="zhw_ssj_tab" href="profile.html">
+      <span class="zhw_ssj_tab_face">
+        <span class="zhw_ssj_face"></span>
+        <span class="zhw_ssj_tab_dot"></span>
+      </span>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+<script src="js/common.js"></script>
+<script src="js/books.js"></script>
+</body>
+</html>

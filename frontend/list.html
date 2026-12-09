@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 账单</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app">
+  <!-- 页头 -->
+  <header class="zhw_header">
+    <div class="zhw_header_bar">
+      <div>
+        <div class="zhw_header_title">账单</div>
+        <div class="zhw_header_sub" id="zhwMonthLabel">按月查看每一笔收支</div>
+      </div>
+      <div class="zhw_header_actions">
+        <a href="search.html" title="搜索账目"><i class="zhw_icon zhw_icon_search"></i></a>
+        <a href="add.html" title="记一笔"><i class="zhw_icon zhw_icon_add"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhw_main">
+    <!-- 筛选区 -->
+    <section class="zhw_filter">
+      <div class="zhw_toolbar" style="justify-content: space-between;">
+        <input type="month" class="zhw_month_input" id="zhwMonth">
+        <div class="zhw_tabs" id="zhwTypeTabs">
+          <span class="zhw_tab zhw_tab_active" data-type="0">全部</span>
+          <span class="zhw_tab" data-type="1">支出</span>
+          <span class="zhw_tab" data-type="2">收入</span>
+        </div>
+      </div>
+      <div class="zhw_chip_row" id="zhwCategoryChips">
+        <span class="zhw_chip zhw_chip_active" data-id="0">全部分类</span>
+      </div>
+    </section>
+
+    <!-- 账目列表 -->
+    <section class="zhw_card">
+      <div class="zhw_section_head">
+        <span class="zhw_section_title" id="zhwListTitle">账目明细</span>
+        <span class="zhw_section_more" id="zhwListSummary">--</span>
+      </div>
+      <div class="zhw_record_list" id="zhwRecordList">
+        <div class="zhw_empty">正在加载…</div>
+      </div>
+      <div class="zhw_pager" id="zhwPager"></div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhw_footer">
+    <div>数据来自 /api/record/list 接口，支持按月、类型、分类筛选</div>
+    <div><a href="index.html">返回首页</a><a href="stat.html">消费统计</a></div>
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+  </footer>
+
+  <!-- 底部导航 -->
+  <nav class="zhw_tabbar">
+    <a class="zhw_tabbar_item" href="index.html">
+      <i class="zhw_icon zhw_icon_home"></i><span>首页</span>
+    </a>
+    <a class="zhw_tabbar_item zhw_active" href="list.html">
+      <i class="zhw_icon zhw_icon_bill"></i><span>账单</span>
+    </a>
+    <a class="zhw_tabbar_center" href="add.html">
+      <span class="zhw_tabbar_add"><i class="zhw_icon zhw_icon_add"></i></span><span>记一笔</span>
+    </a>
+    <a class="zhw_tabbar_item" href="stat.html">
+      <i class="zhw_icon zhw_icon_chart"></i><span>统计</span>
+    </a>
+    <a class="zhw_tabbar_item" href="profile.html">
+      <i class="zhw_icon zhw_icon_user"></i><span>我的</span>
+    </a>
+  </nav>
+</div>
+<script src="js/common.js"></script>
+<script src="js/list.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随手记 - 用户管理</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="../css/zhanghanwen.css">
+</head>
+<body class="zhw_admin_body">
+<div class="zhw_admin">
+  <!-- 侧边导航 -->
+  <aside class="zhw_admin_side">
+    <div class="zhw_admin_logo"><i>记</i><div><b>随手记后台</b><small>ADMIN CONSOLE</small></div></div>
+    <nav class="zhw_admin_nav">
+      <a class="zhw_admin_nav_item" href="index.html"><i class="zhw_icon zhw_icon_chart"></i>数据仪表盘</a>
+      <a class="zhw_admin_nav_item" href="records.html"><i class="zhw_icon zhw_icon_bill"></i>账目管理</a>
+      <a class="zhw_admin_nav_item" href="categories.html"><i class="zhw_icon zhw_icon_more"></i>分类管理</a>
+      <a class="zhw_admin_nav_item zhw_nav_active" href="users.html"><i class="zhw_icon zhw_icon_user"></i>用户管理</a>
+      <a class="zhw_admin_nav_item" href="../index.html"><i class="zhw_icon zhw_icon_home"></i>返回前台</a>
+    </nav>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="zhw_admin_body_main">
+    <header class="zhw_admin_top">
+      <div>
+        <h1>用户管理</h1>
+        <p>管理注册用户与管理员账号，密码以 sha256 加盐散列存储</p>
+      </div>
+      <div class="zhw_admin_user">
+        <i id="zhwAdminAvatar">管</i><span id="zhwAdminName">管理员</span>
+        <button class="zhw_btn zhw_btn_ghost" id="zhwAdminLogout" style="padding: 6px 14px;font-size: 12px;">退出</button>
+      </div>
+    </header>
+
+    <section class="zhw_panel">
+      <div class="zhw_panel_head">
+        <div class="zhw_toolbar">
+          <input class="zhw_input" id="zhwSearchKw" placeholder="搜索账号 / 昵称">
+          <button class="zhw_btn zhw_btn_primary" id="zhwSearchBtn" style="padding: 8px 18px;">搜索</button>
+        </div>
+        <button class="zhw_btn zhw_btn_primary" id="zhwAddBtn">+ 新增用户</button>
+      </div>
+
+      <div class="zhw_table_wrap">
+        <table class="zhw_table">
+          <thead>
+            <tr>
+              <th>ID</th><th>账号</th><th>昵称</th><th>邮箱</th><th>手机号</th>
+              <th>角色</th><th>状态</th><th>注册时间</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="zhwUserTbody">
+            <tr><td colspan="9">正在加载…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="zhw_pager" id="zhwAdminPager"></div>
+    </section>
+  </div>
+</div>
+
+<!-- 新增 / 编辑弹窗 -->
+<div class="zhw_modal" id="zhwModal">
+  <div class="zhw_modal_box">
+    <div class="zhw_modal_head">
+      <span id="zhwModalTitle">新增用户</span>
+      <button id="zhwModalClose"><i class="zhw_icon zhw_icon_close"></i></button>
+    </div>
+    <div class="zhw_modal_body">
+      <div class="zhw_field">
+        <label class="zhw_label">账号</label>
+        <input class="zhw_input" id="zhwFormUsername" placeholder="4-20 位字母、数字或下划线">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">昵称</label>
+        <input class="zhw_input" id="zhwFormNickname" placeholder="展示名称">
+      </div>
+      <div class="zhw_field" id="zhwPasswordField">
+        <label class="zhw_label">密码</label>
+        <input class="zhw_input" id="zhwFormPassword" type="password" placeholder="不少于 6 位">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">邮箱</label>
+        <input class="zhw_input" id="zhwFormEmail" placeholder="example@zhw.com">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">手机号</label>
+        <input class="zhw_input" id="zhwFormPhone" placeholder="11 位手机号">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">角色</label>
+        <select class="zhw_select" id="zhwFormRole">
+          <option value="0">普通用户</option>
+          <option value="1">管理员</option>
+        </select>
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">状态</label>
+        <select class="zhw_select" id="zhwFormStatus">
+          <option value="1">正常</option>
+          <option value="0">禁用</option>
+        </select>
+      </div>
+      <div class="zhw_error" id="zhwFormError"></div>
+    </div>
+    <div class="zhw_modal_foot">
+      <button class="zhw_btn zhw_btn_ghost" id="zhwModalCancel">取消</button>
+      <button class="zhw_btn zhw_btn_primary" id="zhwModalSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/admin-login.js"></script>
+<script src="../js/admin-users.js"></script>
+</body>
+</html>

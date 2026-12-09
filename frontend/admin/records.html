@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随手记 - 账目管理</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="../css/zhanghanwen.css">
+</head>
+<body class="zhw_admin_body">
+<div class="zhw_admin">
+  <!-- 侧边导航 -->
+  <aside class="zhw_admin_side">
+    <div class="zhw_admin_logo"><i>记</i><div><b>随手记后台</b><small>ADMIN CONSOLE</small></div></div>
+    <nav class="zhw_admin_nav">
+      <a class="zhw_admin_nav_item" href="index.html"><i class="zhw_icon zhw_icon_chart"></i>数据仪表盘</a>
+      <a class="zhw_admin_nav_item zhw_nav_active" href="records.html"><i class="zhw_icon zhw_icon_bill"></i>账目管理</a>
+      <a class="zhw_admin_nav_item" href="categories.html"><i class="zhw_icon zhw_icon_more"></i>分类管理</a>
+      <a class="zhw_admin_nav_item" href="users.html"><i class="zhw_icon zhw_icon_user"></i>用户管理</a>
+      <a class="zhw_admin_nav_item" href="../index.html"><i class="zhw_icon zhw_icon_home"></i>返回前台</a>
+    </nav>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="zhw_admin_body_main">
+    <header class="zhw_admin_top">
+      <div>
+        <h1>账目管理</h1>
+        <p>支持搜索、分页、新增、编辑、删除（接口需管理员 token）</p>
+      </div>
+      <div class="zhw_admin_user">
+        <i id="zhwAdminAvatar">管</i><span id="zhwAdminName">管理员</span>
+        <button class="zhw_btn zhw_btn_ghost" id="zhwAdminLogout" style="padding: 6px 14px;font-size: 12px;">退出</button>
+      </div>
+    </header>
+
+    <section class="zhw_panel">
+      <div class="zhw_panel_head">
+        <div class="zhw_toolbar">
+          <input class="zhw_input" id="zhwSearchKw" placeholder="搜索账目名称 / 备注 / 分类">
+          <select class="zhw_select" id="zhwSearchType">
+            <option value="0">全部类型</option>
+            <option value="1">支出</option>
+            <option value="2">收入</option>
+          </select>
+          <button class="zhw_btn zhw_btn_primary" id="zhwSearchBtn" style="padding: 8px 18px;">搜索</button>
+        </div>
+        <button class="zhw_btn zhw_btn_primary" id="zhwAddBtn">+ 新增账目</button>
+      </div>
+
+      <div class="zhw_table_wrap">
+        <table class="zhw_table">
+          <thead>
+            <tr>
+              <th>ID</th><th>账目名称</th><th>分类</th><th>类型</th><th>金额</th>
+              <th>账户</th><th>记账时间</th><th>用户</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="zhwRecordTbody">
+            <tr><td colspan="9">正在加载…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="zhw_pager" id="zhwAdminPager"></div>
+    </section>
+  </div>
+</div>
+
+<!-- 新增 / 编辑弹窗 -->
+<div class="zhw_modal" id="zhwModal">
+  <div class="zhw_modal_box">
+    <div class="zhw_modal_head">
+      <span id="zhwModalTitle">新增账目</span>
+      <button id="zhwModalClose"><i class="zhw_icon zhw_icon_close"></i></button>
+    </div>
+    <div class="zhw_modal_body">
+      <div class="zhw_field">
+        <label class="zhw_label">账目名称</label>
+        <input class="zhw_input" id="zhwFormTitle" placeholder="例如：食堂午餐">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">分类</label>
+        <select class="zhw_select" id="zhwFormCategory"></select>
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">金额</label>
+        <input class="zhw_input" id="zhwFormAmount" placeholder="例如：26.00">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">支付账户</label>
+        <select class="zhw_select" id="zhwFormAccount">
+          <option value="微信">微信</option>
+          <option value="支付宝">支付宝</option>
+          <option value="银行卡">银行卡</option>
+          <option value="校园卡">校园卡</option>
+          <option value="现金">现金</option>
+        </select>
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">记账时间</label>
+        <input class="zhw_input" type="datetime-local" id="zhwFormDate">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">标签（逗号分隔）</label>
+        <input class="zhw_input" id="zhwFormTags" placeholder="工作餐,外卖">
+      </div>
+      <div class="zhw_field">
+        <label class="zhw_label">备注</label>
+        <textarea class="zhw_textarea" id="zhwFormRemark" placeholder="备注信息"></textarea>
+      </div>
+      <div class="zhw_error" id="zhwFormError"></div>
+    </div>
+    <div class="zhw_modal_foot">
+      <button class="zhw_btn zhw_btn_ghost" id="zhwModalCancel">取消</button>
+      <button class="zhw_btn zhw_btn_primary" id="zhwModalSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/admin-login.js"></script>
+<script src="../js/admin-records.js"></script>
+</body>
+</html>

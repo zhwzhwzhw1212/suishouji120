@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 注册</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app">
+  <!-- 页头 -->
+  <header class="zhw_header zhw_header_plain">
+    <div class="zhw_header_bar">
+      <a href="login.html" style="display:flex;align-items:center;gap:4px;font-size:14px;">
+        <i class="zhw_icon zhw_icon_back"></i><span>登录</span>
+      </a>
+      <div class="zhw_header_title">注册</div>
+      <div class="zhw_header_actions">
+        <a href="index.html" title="首页"><i class="zhw_icon zhw_icon_home"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhw_auth">
+    <div class="zhw_auth_logo">随</div>
+    <div class="zhw_auth_title">创建账号</div>
+    <div class="zhw_auth_sub">注册后即可开始记录你的每一笔收支</div>
+
+    <section class="zhw_auth_card">
+      <form class="zhw_form" id="zhwRegisterForm" novalidate>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwRegUsername">用户名 *</label>
+          <input class="zhw_input" id="zhwRegUsername" placeholder="4-20 位字母、数字或下划线">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwRegNickname">昵称</label>
+          <input class="zhw_input" id="zhwRegNickname" placeholder="展示在个人中心的名字">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwRegPassword">密码 *</label>
+          <input class="zhw_input" id="zhwRegPassword" type="password" placeholder="6-16 位密码">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwRegConfirm">确认密码 *</label>
+          <input class="zhw_input" id="zhwRegConfirm" type="password" placeholder="再次输入密码">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwRegEmail">邮箱</label>
+          <input class="zhw_input" id="zhwRegEmail" type="email" placeholder="example@zhw.com">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwRegPhone">手机号</label>
+          <input class="zhw_input" id="zhwRegPhone" placeholder="11 位手机号码">
+        </div>
+        <div class="zhw_error" id="zhwRegError"></div>
+        <button class="zhw_btn zhw_btn_primary zhw_btn_block" type="submit" id="zhwRegBtn">注 册</button>
+        <div class="zhw_link_row">
+          <span>已有账号？<a href="login.html">直接登录</a></span>
+          <span>注册即表示同意《用户协议》</span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhw_footer">
+    <div>密码使用 sha256 加盐散列后存储，数据库中不保存明文</div>
+    <div><a href="about.html">关于随手记</a><a href="index.html">返回首页</a></div>
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+  </footer>
+</div>
+<script src="js/common.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

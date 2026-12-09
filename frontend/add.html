@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>随手记 - 记一笔</title>
+<!-- 姓名：张瀚文 | 学号：24002120120 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/zhanghanwen.css">
+</head>
+<body>
+<div class="zhw_app">
+  <!-- 页头 -->
+  <header class="zhw_header">
+    <div class="zhw_header_bar">
+      <a href="javascript:history.back();" style="display:flex;align-items:center;gap:4px;">
+        <i class="zhw_icon zhw_icon_back"></i><span>返回</span>
+      </a>
+      <div class="zhw_header_title">记一笔</div>
+      <div class="zhw_header_actions">
+        <a href="ai.html" title="小随助手"><i class="zhw_icon zhw_icon_ai"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhw_main">
+    <!-- 收支类型 -->
+    <section class="zhw_type_switch" id="zhwTypeSwitch">
+      <span class="zhw_type_item zhw_type_active" data-type="1">支出</span>
+      <span class="zhw_type_item" data-type="2">收入</span>
+    </section>
+
+    <!-- 金额与分类 -->
+    <section class="zhw_card">
+      <input type="text" class="zhw_amount_input" id="zhwAmount" placeholder="0.00" inputmode="decimal">
+      <div class="zhw_label" style="margin-top: 6px;">选择分类</div>
+      <div class="zhw_cat_grid" id="zhwCatGrid">
+        <div class="zhw_empty" style="grid-column: span 4;">加载分类中…</div>
+      </div>
+    </section>
+
+    <!-- 明细信息 -->
+    <section class="zhw_card">
+      <div class="zhw_form">
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwTitle">账目名称</label>
+          <input class="zhw_input" id="zhwTitle" placeholder="例如：食堂午餐">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwAccount">支付账户</label>
+          <select class="zhw_select" id="zhwAccount">
+            <option value="微信">微信</option>
+            <option value="支付宝">支付宝</option>
+            <option value="银行卡">银行卡</option>
+            <option value="校园卡">校园卡</option>
+            <option value="现金">现金</option>
+          </select>
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwDate">记账时间</label>
+          <input class="zhw_input" type="datetime-local" id="zhwDate">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwTags">标签（逗号分隔，可选）</label>
+          <input class="zhw_input" id="zhwTags" placeholder="工作餐,外卖">
+        </div>
+        <div class="zhw_field">
+          <label class="zhw_label" for="zhwRemark">备注</label>
+          <textarea class="zhw_textarea" id="zhwRemark" placeholder="写点什么，方便以后回忆"></textarea>
+        </div>
+        <div class="zhw_error" id="zhwAddError"></div>
+        <button class="zhw_btn zhw_btn_primary zhw_btn_block" id="zhwSubmit">保存这笔账</button>
+        <div class="zhw_tip">保存后可在<a href="list.html" style="color:#f2620d;">账单</a>中查看</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhw_footer">
+    <div>记账接口：POST /api/record/add（需登录 token）</div>
+    <div>张瀚文 24002120120 · 高级网页设计I 三级项目</div>
+  </footer>
+</div>
+<script src="js/common.js"></script>
+<script src="js/add.js"></script>
+</body>
+</html>
